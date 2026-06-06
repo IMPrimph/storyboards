@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Storyboard Copilot — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---------- NEUTRALS (warm, faint violet tint) ---------- */
+  --bg-app:#f6f6f8;
+  --bg-surface:#ffffff;
+  --bg-subtle:#f0f0f3;
+  --bg-muted:#e8e8ed;
+  --bg-inset:#fbfbfc;
+
+  --border-subtle:#efeef2;
+  --border-default:#e4e3e9;
+  --border-strong:#d3d1da;
+
+  --text-primary:#1c1b22;
+  --text-secondary:#56535f;
+  --text-tertiary:#8a8794;
+  --text-disabled:#b6b3bf;
+  --text-on-accent:#ffffff;
+
+  /* ---------- ACCENT (violet) ---------- */
+  --accent-50:#f5f3fe;
+  --accent-100:#ebe6fd;
+  --accent-200:#d8cffb;
+  --accent-300:#bcaaf7;
+  --accent-400:#9b7ff0;
+  --accent-500:#8160e6;
+  --accent-600:#6d49d8;  /* PRIMARY */
+  --accent-700:#5b3bbd;
+  --accent-800:#4b3199;
+  --accent-900:#3e2b7a;
+
+  /* ---------- SEMANTIC ---------- */
+  --success-600:#16a34a; --success-700:#15803d; --success-50:#ecfdf3; --success-border:#bbf7d0;
+  --warning-600:#d97706; --warning-700:#b45309; --warning-50:#fffbeb; --warning-border:#fde68a;
+  --danger-600:#dc2626;  --danger-700:#b91c1c;  --danger-50:#fef2f2;  --danger-border:#fecaca;
+  --info-600:#2563eb;    --info-700:#1d4ed8;    --info-50:#eff6ff;    --info-border:#bfdbfe;
+
+  /* ---------- RADII ---------- */
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px; --r-full:999px;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-xs:0 1px 2px rgba(24,22,34,.05);
+  --shadow-sm:0 1px 2px rgba(24,22,34,.04),0 2px 5px rgba(24,22,34,.05);
+  --shadow-md:0 2px 4px rgba(24,22,34,.04),0 8px 20px rgba(24,22,34,.08);
+  --shadow-lg:0 12px 36px rgba(24,22,34,.14);
+  --ring-accent:0 0 0 1px var(--accent-600),0 6px 20px rgba(109,73,216,.20);
+  --ring-focus:0 0 0 3px rgba(109,73,216,.28);
+
+  --font-sans:"Geist",-apple-system,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg-app);
+  color:var(--text-primary);
+  font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-0.005em;
+}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:0}
+
+/* ============ DOC LAYOUT ============ */
+.shell{display:grid;grid-template-columns:248px 1fr;max-width:1320px;margin:0 auto;min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  border-right:1px solid var(--border-default);
+  padding:28px 20px;background:var(--bg-surface);
+}
+.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brandmark{
+  width:30px;height:30px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(140deg,var(--accent-500),var(--accent-700));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
+  box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.brandtxt{font-weight:600;font-size:14px;letter-spacing:-0.01em}
+.brandtxt small{display:block;font-weight:450;font-size:11.5px;color:var(--text-tertiary);letter-spacing:0}
+.navsec{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin:22px 0 8px;padding-left:10px}
+.navlink{display:block;padding:7px 10px;border-radius:7px;color:var(--text-secondary);font-size:13px;font-weight:450;transition:.12s}
+.navlink:hover{background:var(--bg-subtle);color:var(--text-primary)}
+.navlink.active{background:var(--accent-50);color:var(--accent-700);font-weight:500}
+
+.main{padding:56px 64px 120px;max-width:1000px}
+.hero h1{font-size:34px;font-weight:600;letter-spacing:-0.025em;line-height:1.1}
+.hero p{font-size:16px;color:var(--text-secondary);margin-top:14px;max-width:600px;line-height:1.6}
+.hero .meta{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+
+section{margin-top:72px;scroll-margin-top:24px}
+.sec-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-600);margin-bottom:10px}
+section>h2{font-size:23px;font-weight:600;letter-spacing:-0.02em}
+section>.lede{color:var(--text-secondary);margin-top:8px;max-width:640px;line-height:1.6}
+h3.block{font-size:15px;font-weight:600;margin:34px 0 14px;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+h3.block::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--accent-400)}
+
+/* ============ ATOMS ============ */
+.card{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);box-shadow:var(--shadow-xs)}
+.panel{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-xl);padding:24px;box-shadow:var(--shadow-xs)}
+.swatchgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px}
+.swatch{border:1px solid var(--border-subtle);border-radius:var(--r-md);overflow:hidden;background:var(--bg-surface)}
+.swatch .chip{height:62px}
+.swatch .info{padding:8px 10px}
+.swatch .nm{font-size:12px;font-weight:500}
+.swatch .hx{font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)}
+
+.tablewrap{border:1px solid var(--border-default);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-surface)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-tertiary);padding:11px 16px;background:var(--bg-inset);border-bottom:1px solid var(--border-default)}
+td{padding:12px 16px;border-bottom:1px solid var(--border-subtle);vertical-align:middle;color:var(--text-secondary)}
+tr:last-child td{border-bottom:none}
+td .mono{color:var(--text-primary)}
+td b{color:var(--text-primary);font-weight:600}
+
+/* ============ TYPE SPECIMENS ============ */
+.type-row{display:flex;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid var(--border-subtle)}
+.type-row:last-child{border:none}
+.type-label{flex:0 0 150px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-tertiary)}
+.t-display{font-size:34px;font-weight:600;letter-spacing:-0.025em}
+.t-h1{font-size:24px;font-weight:600;letter-spacing:-0.02em}
+.t-h2{font-size:18px;font-weight:600;letter-spacing:-0.012em}
+.t-cardtitle{font-size:15px;font-weight:600;letter-spacing:-0.008em}
+.t-body{font-size:14px;font-weight:400}
+.t-bodystr{font-size:14px;font-weight:500}
+.t-label{font-size:13px;font-weight:500}
+.t-caption{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.t-over{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary)}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13px;font-weight:500;border-radius:var(--r-md);padding:8px 14px;cursor:pointer;border:1px solid transparent;transition:.13s ease;letter-spacing:-0.005em;line-height:1}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--accent-600);color:#fff;box-shadow:var(--shadow-xs),inset 0 1px 0 rgba(255,255,255,.16)}
+.btn-primary:hover{background:var(--accent-700)}
+.btn-primary:active{background:var(--accent-800)}
+.btn-secondary{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border-strong);box-shadow:var(--shadow-xs)}
+.btn-secondary:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-subtle);color:var(--text-primary)}
+.btn-danger{background:var(--bg-surface);color:var(--danger-700);border-color:var(--danger-border)}
+.btn-danger:hover{background:var(--danger-50)}
+.btn-sm{padding:6px 10px;font-size:12px;gap:5px}
+.btn-sm svg{width:13px;height:13px}
+.btn-icon{padding:7px;width:30px;height:30px;justify-content:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ============ CHIPS / BADGES ============ */
+.chip-ui{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:4px 9px;border-radius:var(--r-full);border:1px solid var(--border-default);background:var(--bg-surface);color:var(--text-secondary)}
+.chip-ui.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--r-full);letter-spacing:.01em}
+.badge-accent{background:var(--accent-50);color:var(--accent-700);border:1px solid var(--accent-200)}
+.badge-neutral{background:var(--bg-subtle);color:var(--text-secondary);border:1px solid var(--border-default)}
+.badge-success{background:var(--success-50);color:var(--success-700);border:1px solid var(--success-border)}
+.badge-warning{background:var(--warning-50);color:var(--warning-700);border:1px solid var(--warning-border)}
+.badge-danger{background:var(--danger-50);color:var(--danger-700);border:1px solid var(--danger-border)}
+.badge-mono{font-family:var(--font-mono);font-size:10.5px;font-weight:500;padding:3px 7px;border-radius:var(--r-sm);background:rgba(28,27,34,.72);color:#fff;letter-spacing:0;backdrop-filter:blur(4px)}
+
+/* ============ INPUTS ============ */
+.field{display:flex;flex-direction:column;gap:6px;max-width:380px}
+.field label{font-size:12.5px;font-weight:500;color:var(--text-secondary)}
+.input,.textarea{font-family:inherit;font-size:14px;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:10px 12px;transition:.13s;width:100%}
+.input::placeholder,.textarea::placeholder{color:var(--text-disabled)}
+.input:focus,.textarea:focus{outline:none;border-color:var(--accent-400);box-shadow:var(--ring-focus)}
+.textarea{min-height:80px;resize:vertical;line-height:1.55}
+
+/* ============ MOCKUP CHROME ============ */
+.mock{border:1px solid var(--border-default);border-radius:var(--r-2xl);overflow:hidden;box-shadow:var(--shadow-md);background:var(--bg-app)}
+.mockbar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--bg-surface);border-bottom:1px solid var(--border-default)}
+.dot3{display:flex;gap:6px}.dot3 i{width:11px;height:11px;border-radius:50%;background:var(--bg-muted)}
+.mocklabel{font-size:11.5px;color:var(--text-tertiary);font-weight:500;margin-left:6px}
+
+/* ============ WORKSPACE MOCKUP ============ */
+.ws{display:grid;grid-template-rows:auto 1fr;height:760px;background:var(--bg-app)}
+.ws-top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 18px;background:var(--bg-surface);border-bottom:1px solid var(--border-default);flex-shrink:0}
+.ws-top .left{display:flex;align-items:center;gap:12px}
+.ws-logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--accent-500),var(--accent-700));display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.ws-crumb{font-size:13px;color:var(--text-tertiary)}
+.ws-crumb b{color:var(--text-primary);font-weight:600}
+.ws-crumb .sep{margin:0 8px;color:var(--border-strong)}
+.seg{display:inline-flex;background:var(--bg-subtle);border-radius:var(--r-md);padding:3px;gap:2px}
+.seg button{font-family:inherit;font-size:12.5px;font-weight:500;padding:5px 13px;border:none;background:transparent;border-radius:6px;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:6px;transition:.13s}
+.seg button.on{background:var(--bg-surface);color:var(--text-primary);box-shadow:var(--shadow-xs)}
+.ws-right{display:flex;align-items:center;gap:10px}
+
+.ws-body{display:grid;grid-template-columns:360px 1fr;overflow:hidden}
+
+/* chat pane */
+.chat{display:flex;flex-direction:column;background:var(--bg-surface);border-right:1px solid var(--border-default);overflow:hidden}
+.chat-scroll{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:18px}
+.msg{display:flex;gap:10px;max-width:100%}
+.ai-av{width:26px;height:26px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--accent-400),var(--accent-600));display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ai-av svg{width:14px;height:14px;color:#fff}
+.bubble-ai{background:transparent;color:var(--text-primary);font-size:13.5px;line-height:1.6}
+.bubble-ai .who{font-size:11px;font-weight:600;color:var(--accent-700);margin-bottom:3px;letter-spacing:.01em}
+.msg.user{justify-content:flex-end}
+.bubble-user{background:var(--accent-600);color:#fff;font-size:13.5px;line-height:1.55;padding:9px 13px;border-radius:14px 14px 4px 14px;max-width:80%;box-shadow:var(--shadow-xs)}
+.thinking{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent-700);background:var(--accent-50);border:1px solid var(--accent-200);padding:7px 12px;border-radius:var(--r-full)}
+.thinking .pulse{display:flex;gap:3px}
+.thinking .pulse i{width:5px;height:5px;border-radius:50%;background:var(--accent-500);animation:bounce 1.2s infinite}
+.thinking .pulse i:nth-child(2){animation-delay:.15s}.thinking .pulse i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.composer{border-top:1px solid var(--border-default);padding:12px;background:var(--bg-surface)}
+.composer-box{border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:10px 12px;background:var(--bg-surface);transition:.13s}
+.composer-box:focus-within{border-color:var(--accent-400);box-shadow:var(--ring-focus)}
+.composer-box textarea{width:100%;border:none;outline:none;resize:none;font-family:inherit;font-size:13.5px;color:var(--text-primary);background:transparent;min-height:20px}
+.composer-actions{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.composer-actions .hints{display:flex;gap:6px}
+.send{width:30px;height:30px;border-radius:8px;border:none;background:var(--accent-600);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.13s}
+.send:hover{background:var(--accent-700)}
+.send svg{width:15px;height:15px}
+
+/* canvas */
+.canvas{overflow-y:auto;padding:26px 30px 60px}
+.canvas-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+.nodesec{}
+.nodesec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.nodesec-head .lbl{display:flex;align-items:center;gap:9px}
+.nodesec-head .over{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary)}
+.nodesec-head .cnt{font-size:11px;font-weight:600;color:var(--text-disabled);font-family:var(--font-mono)}
+.forkbtn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:var(--text-tertiary);background:transparent;border:none;cursor:pointer;padding:4px 8px;border-radius:6px;transition:.13s;opacity:0}
+.nodesec:hover .forkbtn{opacity:1}
+.forkbtn:hover{background:var(--bg-subtle);color:var(--accent-700)}
+
+/* brief node */
+.brief{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--shadow-xs)}
+.brief .objective{font-size:14.5px;font-weight:500;color:var(--text-primary);margin-bottom:10px;line-height:1.5}
+.brief .metaline{display:flex;gap:7px;flex-wrap:wrap}
+
+/* concept cards */
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.concept{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-xs);position:relative;transition:.15s;cursor:default}
+.concept:hover{box-shadow:var(--shadow-sm);border-color:var(--border-strong)}
+.concept.selected{border-color:transparent;box-shadow:var(--ring-accent)}
+.concept .tag{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:6px}
+.concept.selected .tag{color:var(--accent-600)}
+.concept h4{font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:6px;letter-spacing:-0.008em}
+.concept p{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px}
+.concept .foot{display:flex;align-items:center;gap:7px}
+.selbadge{position:absolute;top:11px;right:11px}
+
+/* script beats */
+.beats{display:flex;flex-direction:column;gap:8px}
+.beat{display:flex;gap:13px;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);padding:13px 15px;box-shadow:var(--shadow-xs);transition:.13s;position:relative}
+.beat:hover{border-color:var(--border-strong)}
+.beat .num{flex-shrink:0;width:24px;height:24px;border-radius:7px;background:var(--accent-50);color:var(--accent-700);font-size:12px;font-weight:600;display:grid;place-items:center;font-family:var(--font-mono)}
+.beat .body{flex:1;min-width:0}
+.beat .body p{font-size:13px;line-height:1.5;color:var(--text-primary)}
+.beat .body .vo{font-size:12px;color:var(--text-secondary);font-style:italic;margin-top:4px}
+.beat .meta{display:flex;gap:6px;margin-top:8px;align-items:center}
+.beat .redo{opacity:0;transition:.13s}
+.beat:hover .redo{opacity:1}
+
+/* cast strip */
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.castcard{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-xs);transition:.13s}
+.castcard:hover{box-shadow:var(--shadow-sm)}
+.castimg{aspect-ratio:1;background:linear-gradient(150deg,var(--accent-100),var(--bg-muted));position:relative;display:grid;place-items:center}
+.castimg svg{width:30px;height:30px;color:var(--accent-300)}
+.castcard .nm{padding:7px 9px;font-size:11.5px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.castcard .nm .mini{color:var(--text-tertiary);cursor:pointer}
+
+/* storyboard frames */
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.frame{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-xs);transition:.15s}
+.frame:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.frame-img{aspect-ratio:9/16;position:relative;overflow:hidden}
+.frame-img .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.frame-img .topbadge{position:absolute;top:9px;left:9px;z-index:2}
+.frame-img .lockbadge{position:absolute;top:9px;right:9px;z-index:2}
+.frame-cap{padding:10px 11px}
+.frame-cap p{font-size:11.5px;line-height:1.45;color:var(--text-secondary);margin-bottom:9px}
+.frame-ctrls{display:flex;gap:6px;border-top:1px solid var(--border-subtle);padding-top:9px}
+.frame-ctrls button{flex:1;font-family:inherit;font-size:11px;font-weight:500;color:var(--text-secondary);background:transparent;border:none;padding:5px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:.12s}
+.frame-ctrls button:hover{background:var(--bg-subtle);color:var(--text-primary)}
+.frame-ctrls button svg{width:12px;height:12px}
+
+/* generating skeleton */
+.frame.gen .frame-img{background:var(--bg-subtle);display:grid;place-items:center}
+.gen-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,var(--accent-50),var(--bg-subtle))}
+.gen-spin{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--accent-200);border-top-color:var(--accent-600);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-overlay .lbl{font-size:11px;font-weight:500;color:var(--accent-700)}
+.shimmer{position:relative;overflow:hidden;background:var(--bg-subtle)}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:sh 1.4s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+
+/* node anatomy callouts */
+.anatomy{position:relative;display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:center}
+.callout{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-subtle)}
+.callout:last-child{border:none}
+.callout .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-600);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.callout .t b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.callout .t span{font-size:12.5px;color:var(--text-secondary);line-height:1.5}
+.pin{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--accent-600);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg-surface),var(--shadow-sm);z-index:5}
+
+/* states grid */
+.states{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.statebox{border:1px solid var(--border-default);border-radius:var(--r-xl);overflow:hidden;background:var(--bg-surface)}
+.statebox .hd{padding:11px 16px;border-bottom:1px solid var(--border-default);font-size:12px;font-weight:600;color:var(--text-secondary);display:flex;align-items:center;gap:8px;background:var(--bg-inset)}
+.statebox .bd{padding:28px 22px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.empty-ill{width:54px;height:54px;border-radius:14px;background:var(--accent-50);border:1px solid var(--accent-200);display:grid;place-items:center}
+.empty-ill svg{width:26px;height:26px;color:var(--accent-500)}
+.statebox h5{font-size:15px;font-weight:600}
+.statebox .sub{font-size:13px;color:var(--text-secondary);max-width:280px;line-height:1.5}
+.errbox{background:var(--danger-50);border:1px solid var(--danger-border);border-radius:var(--r-lg);padding:14px 16px;display:flex;gap:12px;width:100%;text-align:left}
+.errbox .ic{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--danger-border);display:grid;place-items:center;flex-shrink:0}
+.errbox .ic svg{width:16px;height:16px;color:var(--danger-600)}
+.errbox b{font-size:13px;color:var(--danger-700)}
+.errbox p{font-size:12.5px;color:var(--danger-700);opacity:.85;margin:3px 0 9px;line-height:1.5}
+
+/* progress bar */
+.progressline{width:100%;max-width:300px}
+.progressline .bar{height:5px;border-radius:99px;background:var(--bg-muted);overflow:hidden}
+.progressline .bar i{display:block;height:100%;width:55%;background:linear-gradient(90deg,var(--accent-500),var(--accent-600));border-radius:99px;animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{width:18%}to{width:78%}}
+.progressline .stat{display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:var(--text-tertiary);font-family:var(--font-mono)}
+
+.note{background:var(--accent-50);border:1px solid var(--accent-200);border-radius:var(--r-lg);padding:14px 16px;font-size:13px;color:var(--accent-800);line-height:1.6;margin-top:16px}
+.note b{font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.usage{font-size:12.5px;color:var(--text-secondary);line-height:1.55;margin-top:10px}
+.kbd{font-family:var(--font-mono);font-size:11px;background:var(--bg-subtle);border:1px solid var(--border-default);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text-secondary)}
+@media(max-width:1080px){.shell{grid-template-columns:1fr}.sidebar{display:none}.main{padding:40px 24px}.anatomy{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brandrow">
+      <div class="brandmark">A</div>
+      <div class="brandtxt">Storyboard Copilot<small>Design System v1</small></div>
+    </div>
+    <div class="navsec">Foundations</div>
+    <a class="navlink active" href="#color">Color</a>
+    <a class="navlink" href="#type">Typography</a>
+    <a class="navlink" href="#space">Spacing &amp; radius</a>
+    <a class="navlink" href="#elevation">Elevation &amp; motion</a>
+    <div class="navsec">Components</div>
+    <a class="navlink" href="#buttons">Buttons</a>
+    <a class="navlink" href="#chips">Chips &amp; badges</a>
+    <a class="navlink" href="#inputs">Inputs</a>
+    <a class="navlink" href="#chat">Chat &amp; AI avatar</a>
+    <a class="navlink" href="#node">Node card anatomy</a>
+    <div class="navsec">In context</div>
+    <a class="navlink" href="#workspace">Workspace mockup</a>
+    <a class="navlink" href="#states">States</a>
+    <a class="navlink" href="#hierarchy">Hierarchy rules</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="hero">
+      <h1>A calm, confident system<br>for ad pre-production.</h1>
+      <p>The chrome recedes so the generated frames are the hero. One restrained violet carries AI presence, primary action, and selection — everything else is warm neutral. Built for businesspeople who brief, not edit.</p>
+      <div class="meta">
+        <span class="chip-ui dot" style="color:var(--accent-600)">Geist + Geist Mono</span>
+        <span class="chip-ui">Tailwind v4 tokens</span>
+        <span class="chip-ui">Desktop-first</span>
+        <span class="chip-ui">WCAG AA text</span>
+      </div>
+    </div>
+
+    <!-- ============ COLOR ============ -->
+    <section id="color">
+      <div class="sec-eyebrow">Foundations</div>
+      <h2>Color</h2>
+      <p class="lede">Neutrals dominate ~90% of the surface. The violet appears only where the product wants the eye: the AI, the primary button, the selected node, and live generation. Never violet gradients on white — that reads consumer; here the accent is a precision instrument.</p>
+
+      <h3 class="block">Accent — violet</h3>
+      <div class="swatchgrid">
+        <div class="swatch"><div class="chip" style="background:var(--accent-50)"></div><div class="info"><div class="nm">accent-50</div><div class="hx">#f5f3fe</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-100)"></div><div class="info"><div class="nm">accent-100</div><div class="hx">#ebe6fd</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-200)"></div><div class="info"><div class="nm">accent-200</div><div class="hx">#d8cffb</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-400)"></div><div class="info"><div class="nm">accent-400</div><div class="hx">#9b7ff0</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-600);box-shadow:inset 0 0 0 2px #fff"></div><div class="info"><div class="nm">accent-600 ★</div><div class="hx">#6d49d8</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-700)"></div><div class="info"><div class="nm">accent-700</div><div class="hx">#5b3bbd</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent-900)"></div><div class="info"><div class="nm">accent-900</div><div class="hx">#3e2b7a</div></div></div>
+      </div>
+      <p class="usage"><b style="color:var(--text-primary)">★ accent-600 (#6d49d8)</b> is your primary — calmer and a touch bluer than the old #7c3aed, so it holds up across a busy canvas without shouting. <b style="color:var(--text-primary)">700</b> = hover/pressed. <b style="color:var(--text-primary)">50/100</b> = AI bubbles, selected fills, badges. <b style="color:var(--text-primary)">200</b> = accent borders.</p>
+
+      <h3 class="block">Neutrals — warm, faint violet tint</h3>
+      <div class="swatchgrid">
+        <div class="swatch"><div class="chip" style="background:var(--bg-app);box-shadow:inset 0 0 0 1px var(--border-subtle)"></div><div class="info"><div class="nm">bg-app</div><div class="hx">#f6f6f8</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-subtle)"></div><div class="info"><div class="nm">bg-surface</div><div class="hx">#ffffff</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-subtle)"></div><div class="info"><div class="nm">bg-subtle</div><div class="hx">#f0f0f3</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-muted)"></div><div class="info"><div class="nm">bg-muted</div><div class="hx">#e8e8ed</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--border-default)"></div><div class="info"><div class="nm">border</div><div class="hx">#e4e3e9</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text-tertiary)"></div><div class="info"><div class="nm">text-tertiary</div><div class="hx">#8a8794</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text-secondary)"></div><div class="info"><div class="nm">text-secondary</div><div class="hx">#56535f</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text-primary)"></div><div class="info"><div class="nm">text-primary</div><div class="hx">#1c1b22</div></div></div>
+      </div>
+      <p class="usage">The neutrals carry a whisper of violet (not pure gray) so the whole UI feels related to the accent and reads warmer/calmer than clinical Slate. App canvas is the soft <span class="mono">#f6f6f8</span>; cards sit on pure white and lift via hairline borders + faint shadow.</p>
+
+      <h3 class="block">Semantic states</h3>
+      <div class="swatchgrid">
+        <div class="swatch"><div class="chip" style="background:var(--success-600)"></div><div class="info"><div class="nm">success</div><div class="hx">#16a34a</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--warning-600)"></div><div class="info"><div class="nm">warning</div><div class="hx">#d97706</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--danger-600)"></div><div class="info"><div class="nm">danger</div><div class="hx">#dc2626</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--info-600)"></div><div class="info"><div class="nm">info</div><div class="hx">#2563eb</div></div></div>
+      </div>
+      <div class="note"><b>Accent discipline:</b> if everything is violet, nothing is. Use it for (1) the AI avatar &amp; AI message accents, (2) one primary button per view, (3) the selected concept/node ring, (4) live-generation progress. Secondary actions, metadata, and the 50+ chips on the canvas stay neutral.</div>
+    </section>
+
+    <!-- ============ TYPE ============ -->
+    <section id="type">
+      <div class="sec-eyebrow">Foundations</div>
+      <h2>Typography</h2>
+      <p class="lede">Geist for everything human-readable; Geist Mono for anything machine-precise — durations, shot codes, aspect ratios, beat numbers. The mono signals "spec / technical," which helps non-experts parse the production metadata at a glance.</p>
+      <div class="panel" style="margin-top:18px">
+        <div class="type-row"><div class="type-label">Display · 34/600/-2.5%</div><div class="t-display">Husband Guessing Game</div></div>
+        <div class="type-row"><div class="type-label">H1 page · 24/600/-2%</div><div class="t-h1">Storyboard · 6 frames</div></div>
+        <div class="type-row"><div class="type-label">H2 section · 18/600</div><div class="t-h2">Concepts</div></div>
+        <div class="type-row"><div class="type-label">Card title · 15/600</div><div class="t-cardtitle">Neighbourhood Chaupal Challenge</div></div>
+        <div class="type-row"><div class="type-label">Body · 14/400</div><div class="t-body">Wives show off their latest Meesho finds and the husband has to guess the price.</div></div>
+        <div class="type-row"><div class="type-label">Body strong · 14/500</div><div class="t-bodystr">Objective: drive price-perception &amp; app installs.</div></div>
+        <div class="type-row"><div class="type-label">Label/UI · 13/500</div><div class="t-label">Use this concept</div></div>
+        <div class="type-row"><div class="type-label">Caption · 12/500</div><div class="t-caption">Edited 4 minutes ago</div></div>
+        <div class="type-row"><div class="type-label">Overline · 11/600/+8%</div><div class="t-over">Cast &amp; Products</div></div>
+        <div class="type-row"><div class="type-label">Mono meta · 12.5</div><div class="mono" style="color:var(--text-secondary)">9:16 · 30s · 3.2s/beat · #2-MS</div></div>
+      </div>
+    </section>
+
+    <!-- ============ SPACING ============ -->
+    <section id="space">
+      <div class="sec-eyebrow">Foundations</div>
+      <h2>Spacing &amp; radius</h2>
+      <p class="lede">4px base unit. The canvas breathes: 30px gutters, 30px between node sections, 12–14px between sibling cards. Density lives inside cards, generosity lives between them — that rhythm is what makes a wall of generated frames feel organized instead of overwhelming.</p>
+      <div class="grid2" style="margin-top:18px">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Token</th><th>px</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">space-1</td><td>4</td><td>icon ↔ label</td></tr>
+              <tr><td class="mono">space-2</td><td>8</td><td>chip gaps, card-internal</td></tr>
+              <tr><td class="mono">space-3</td><td>12</td><td>sibling cards</td></tr>
+              <tr><td class="mono">space-4</td><td>16</td><td>card padding</td></tr>
+              <tr><td class="mono">space-6</td><td>24</td><td>panel padding</td></tr>
+              <tr><td class="mono">space-8</td><td>30–32</td><td>section gap, gutters</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Radius</th><th>px</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">r-sm</td><td>6</td><td>badges, mono tags</td></tr>
+              <tr><td class="mono">r-md</td><td>8</td><td>buttons, inputs</td></tr>
+              <tr><td class="mono">r-lg</td><td>12</td><td>cards, nodes, frames</td></tr>
+              <tr><td class="mono">r-xl</td><td>16</td><td>panels, composer</td></tr>
+              <tr><td class="mono">r-2xl</td><td>20</td><td>modals, app shell</td></tr>
+              <tr><td class="mono">r-full</td><td>999</td><td>chips, avatars, dots</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ELEVATION ============ -->
+    <section id="elevation">
+      <div class="sec-eyebrow">Foundations</div>
+      <h2>Elevation &amp; motion</h2>
+      <p class="lede">Shadows are soft and layered, tinted with the ink color — never pure black. Elevation maps to interactivity: resting cards barely lift, hover lifts a notch, the selected/AI state gets a colored ring instead of a bigger shadow.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px">
+        <div class="card" style="padding:18px;box-shadow:var(--shadow-xs)"><div class="mono" style="font-size:11px;color:var(--text-tertiary)">shadow-xs</div><div style="font-size:12px;margin-top:6px">resting card</div></div>
+        <div class="card" style="padding:18px;box-shadow:var(--shadow-sm)"><div class="mono" style="font-size:11px;color:var(--text-tertiary)">shadow-sm</div><div style="font-size:12px;margin-top:6px">hover</div></div>
+        <div class="card" style="padding:18px;box-shadow:var(--shadow-md)"><div class="mono" style="font-size:11px;color:var(--text-tertiary)">shadow-md</div><div style="font-size:12px;margin-top:6px">popover / drag</div></div>
+        <div class="card" style="padding:18px;box-shadow:var(--ring-accent);border-color:transparent"><div class="mono" style="font-size:11px;color:var(--accent-600)">ring-accent</div><div style="font-size:12px;margin-top:6px">selected / AI</div></div>
+      </div>
+      <p class="usage"><b style="color:var(--text-primary)">Motion:</b> 120–160ms ease for hover/press; staggered fade-up (60ms apart) as node cards stream in during generation; the AI "thinking" pulse and the progress shimmer are the only continuous animations. Everything else is calm and instant.</p>
+    </section>
+
+    <!-- ============ BUTTONS ============ -->
+    <section id="buttons">
+      <div class="sec-eyebrow">Components</div>
+      <h2>Buttons</h2>
+      <p class="lede">One primary per view. Secondary is the workhorse (white, hairline border). Ghost for in-card micro-actions so the card stays quiet until hovered.</p>
+      <div class="panel" style="margin-top:18px;display:flex;flex-direction:column;gap:18px">
+        <div class="btnrow">
+          <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Use this concept</button>
+          <button class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Regenerate</button>
+          <button class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add beat</button>
+          <button class="btn btn-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Delete</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-primary btn-sm">Small primary</button>
+          <button class="btn btn-secondary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Redo</button>
+          <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit</button>
+          <button class="btn btn-secondary btn-icon" title="Regenerate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn btn-ghost btn-icon" title="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHIPS ============ -->
+    <section id="chips">
+      <div class="sec-eyebrow">Components</div>
+      <h2>Chips &amp; badges</h2>
+      <p class="lede">Two families. <b>Neutral chips</b> carry brief metadata on the canvas (aspect, duration, language) — quiet by design. <b>Status badges</b> use color sparingly to signal stage, selection, or state. <b>Mono overlay badges</b> sit on top of frames for shot codes.</p>
+      <div class="panel" style="margin-top:18px;display:flex;flex-direction:column;gap:18px">
+        <div class="btnrow">
+          <span class="chip-ui">9:16</span>
+          <span class="chip-ui">30 sec</span>
+          <span class="chip-ui">Hinglish</span>
+          <span class="chip-ui dot" style="color:var(--success-600)">Photoreal</span>
+          <span class="chip-ui dot" style="color:var(--accent-600)">App installs</span>
+        </div>
+        <div class="btnrow">
+          <span class="badge badge-accent"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Selected</span>
+          <span class="badge badge-neutral">Storyboard</span>
+          <span class="badge badge-neutral">Script</span>
+          <span class="badge badge-success">Locked · HQ</span>
+          <span class="badge badge-warning">Needs review</span>
+          <span class="badge badge-danger">Failed</span>
+        </div>
+        <div class="btnrow" style="background:var(--text-primary);padding:14px;border-radius:var(--r-lg)">
+          <span class="badge-mono">#1 · WS</span>
+          <span class="badge-mono">#2 · MS</span>
+          <span class="badge-mono">#3 · CU</span>
+          <span class="badge-mono">9:16</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INPUTS ============ -->
+    <section id="inputs">
+      <div class="sec-eyebrow">Components</div>
+      <h2>Inputs</h2>
+      <p class="lede">Generous touch targets, hairline borders that bloom to the accent ring on focus. The "describe your ad" textarea is the product's front door — it gets extra padding and a calm placeholder that does the teaching.</p>
+      <div class="panel" style="margin-top:18px;display:flex;gap:32px;flex-wrap:wrap">
+        <div class="field">
+          <label>Project name</label>
+          <input class="input" value="The Husband Guessing Game">
+        </div>
+        <div class="field" style="max-width:440px">
+          <label>Describe your ad</label>
+          <textarea class="textarea" placeholder="e.g. A fun game-show style ad where a husband guesses Meesho prices and always loses…"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section id="chat">
+      <div class="sec-eyebrow">Components</div>
+      <h2>Chat &amp; the AI avatar</h2>
+      <p class="lede">The AI never uses a chat "bubble" — it speaks in clean prose with a small violet avatar and a quiet name label, so it reads as a confident collaborator, not a toy. The <em>user's</em> messages get the accent bubble. When the AI is working, a single pill replaces a spinner.</p>
+      <div class="panel" style="margin-top:18px;max-width:520px;display:flex;flex-direction:column;gap:18px">
+        <div class="msg">
+          <div class="ai-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6Z"/></svg></div>
+          <div class="bubble-ai"><div class="who">Copilot</div>Love this playful insight — the price-guessing setup makes it relatable. I've drafted a brief and three angles. Want me to draw the storyboard next?</div>
+        </div>
+        <div class="msg user"><div class="bubble-user">Yes — but make beat 2 funnier and recast the mother.</div></div>
+        <div class="msg">
+          <div class="ai-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6Z"/></svg></div>
+          <div class="thinking">Redrawing beat 2 &amp; recasting<span class="pulse"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NODE ANATOMY ============ -->
+    <section id="node">
+      <div class="sec-eyebrow">Components · the core unit</div>
+      <h2>The node card</h2>
+      <p class="lede">Every artifact — concept, beat, character, frame — is a "node." It must answer three questions instantly: <b>what is this</b>, <b>can I trust it</b>, <b>what can I change</b>. Controls stay hidden until hover so a 6-frame board looks clean, then reveal a consistent verb set: Redo · Edit · Lock, plus Fork at the section level.</p>
+
+      <div class="panel anatomy" style="margin-top:24px">
+        <div style="position:relative;max-width:300px;margin:0 auto">
+          <!-- pins -->
+          <div class="pin" style="top:-8px;left:-8px">1</div>
+          <div class="pin" style="top:-8px;right:-8px">2</div>
+          <div class="pin" style="bottom:62px;left:-8px">3</div>
+          <div class="pin" style="bottom:-8px;left:50%;transform:translateX(-50%)">4</div>
+          <!-- the frame node -->
+          <div class="frame" style="max-width:300px">
+            <div class="frame-img">
+              <div class="ph" style="background:linear-gradient(160deg,#e9b8a0,#c98a6a 45%,#7a4a8c)"></div>
+              <span class="badge-mono topbadge">#2 · MS</span>
+              <span class="lockbadge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            </div>
+            <div class="frame-cap">
+              <p>Wife spreads out the curtains; the family leans in with eager guesses as price bubbles pop.</p>
+              <div class="frame-ctrls">
+                <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Redo</button>
+                <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit</button>
+                <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="callout"><div class="n">1</div><div class="t"><b>Mono shot badge</b><span>Shot order + type (#2 · MS) in Geist Mono on a frosted dark pill — never competes with the image.</span></div></div>
+          <div class="callout"><div class="n">2</div><div class="t"><b>State marker</b><span>Lock / generating / error lives top-right. Locked = re-rendered at high quality and pinned from regeneration.</span></div></div>
+          <div class="callout"><div class="n">3</div><div class="t"><b>Caption = the beat</b><span>Plain-language scene description so a non-expert reads the story, not jargon.</span></div></div>
+          <div class="callout"><div class="n">4</div><div class="t"><b>Verb set on hover</b><span>Redo · Edit · Lock — identical across every node type. Edit opens a "describe a change" field; this is the canvas mirror of the chat.</span></div></div>
+        </div>
+      </div>
+      <div class="note"><b>Fork lives at the section header, not the card.</b> "⑂ Fork from here" appears on hover of any section (Brief / Concepts / Cast / Storyboard) and spins up a new project seeded up to that point. Keeping it out of the card prevents accidental forks and keeps card controls focused on one node.</div>
+    </section>
+
+    <!-- ============ WORKSPACE MOCKUP ============ -->
+    <section id="workspace">
+      <div class="sec-eyebrow">In context</div>
+      <h2>The workspace</h2>
+      <p class="lede">Two panes: a 360px chat rail (the steering wheel) and a fluid canvas (the output) capped at ~760px so long boards stay readable. Top bar is 56px, sticky. Below is the full system assembled — the same project from your screenshot, re-skinned.</p>
+
+      <div class="mock" style="margin-top:22px">
+        <div class="mockbar"><div class="dot3"><i></i><i></i><i></i></div><span class="mocklabel">storyboard.app — Chat mode</span></div>
+        <div class="ws">
+          <!-- top bar -->
+          <div class="ws-top">
+            <div class="left">
+              <div class="ws-logo">A</div>
+              <div class="ws-crumb"><b>Storyboard Copilot</b><span class="sep">/</span>The Husband Guessing Game</div>
+            </div>
+            <div class="seg">
+              <button class="on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Chat</button>
+              <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Stepper</button>
+            </div>
+            <div class="ws-right">
+              <span class="chip-ui">9:16 · 30s</span>
+              <button class="btn btn-secondary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+            </div>
+          </div>
+
+          <div class="ws-body">
+            <!-- CHAT -->
+            <div class="chat">
+              <div class="chat-scroll">
+                <div class="msg">
+                  <div class="ai-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6Z"/></svg></div>
+                  <div class="bubble-ai"><div class="who">Copilot</div>Here's the brief and three angles for your Meesho price-guessing idea. Angle 1 stays faithful to what you described.</div>
+                </div>
+                <div class="msg user"><div class="bubble-user">Go with the Chaupal one. Draw the board.</div></div>
+                <div class="msg">
+                  <div class="ai-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6Z"/></svg></div>
+                  <div class="bubble-ai"><div class="who">Copilot</div>Locked in the Neighbourhood Chaupal Challenge. I built the cast for consistency and drew all six frames — take a look on the right. Want any beat funnier?</div>
+                </div>
+              </div>
+              <div class="composer">
+                <div class="composer-box">
+                  <textarea placeholder="Redo frame 3 brighter, or recast the aunty…"></textarea>
+                  <div class="composer-actions">
+                    <div class="hints">
+                      <button class="btn btn-ghost btn-icon" title="Attach product photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 15-5-5L5 21"/><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/></svg></button>
+                    </div>
+                    <button class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CANVAS -->
+            <div class="canvas">
+              <div class="canvas-inner">
+                <!-- BRIEF -->
+                <div class="nodesec">
+                  <div class="nodesec-head"><div class="lbl"><span class="over">Brief</span></div><button class="forkbtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-12 1-12 6.5"/></svg>Fork from here</button></div>
+                  <div class="brief">
+                    <div class="objective">Drive Meesho app installs by making low prices feel like a fun, shareable family game.</div>
+                    <div class="metaline">
+                      <span class="chip-ui">Audience · price-savvy families</span>
+                      <span class="chip-ui">Hinglish</span>
+                      <span class="chip-ui">9:16</span>
+                      <span class="chip-ui">30 sec</span>
+                      <span class="chip-ui dot" style="color:var(--success-600)">Festive tone</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CONCEPTS -->
+                <div class="nodesec">
+                  <div class="nodesec-head"><div class="lbl"><span class="over">Concepts</span><span class="cnt">3</span></div><button class="forkbtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-12 1-12 6.5"/></svg>Fork from here</button></div>
+                  <div class="concepts">
+                    <div class="concept">
+                      <div class="tag">Your idea</div>
+                      <h4>The Husband Guessing Game</h4>
+                      <p>Husband guesses Meesho prices, always overshoots, the wife wins.</p>
+                      <div class="foot"><button class="btn btn-secondary btn-sm">Use this</button></div>
+                    </div>
+                    <div class="concept">
+                      <div class="tag">Variation 1</div>
+                      <h4>Family Antakshari Price Round</h4>
+                      <p>Antakshari, but every wrong note is a wildly wrong price guess.</p>
+                      <div class="foot"><button class="btn btn-secondary btn-sm">Use this</button></div>
+                    </div>
+                    <div class="concept selected">
+                      <span class="selbadge badge badge-accent"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Selected</span>
+                      <div class="tag">Variation 2</div>
+                      <h4>Neighbourhood Chaupal Challenge</h4>
+                      <p>The whole mohalla competes to guess prices — nobody beats Meesho.</p>
+                      <div class="foot"><button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Regenerate</button></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCRIPT -->
+                <div class="nodesec">
+                  <div class="nodesec-head"><div class="lbl"><span class="over">Script</span><span class="cnt">6 beats</span></div><button class="forkbtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-12 1-12 6.5"/></svg>Fork from here</button></div>
+                  <div class="beats">
+                    <div class="beat">
+                      <div class="num">1</div>
+                      <div class="body">
+                        <p>Sarla grins, holding up the Meesho box and inviting the mohalla to guess.</p>
+                        <div class="vo">VO: "Meesho se kya le aayi ho, batao na!"</div>
+                        <div class="meta"><span class="badge badge-neutral">WS</span><span class="chip-ui">3.2s</span><span class="chip-ui">Cut</span></div>
+                      </div>
+                      <button class="btn btn-ghost btn-icon redo" title="Redo beat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+                    </div>
+                    <div class="beat">
+                      <div class="num">2</div>
+                      <div class="body">
+                        <p>Each neighbour confidently blurts an over-the-top price; speech bubbles pop.</p>
+                        <div class="vo">Aunty: "Achha curtain ₹2,000 se kam ka ho hi nahi sakta!"</div>
+                        <div class="meta"><span class="badge badge-neutral">MS</span><span class="chip-ui">4.0s</span><span class="chip-ui">Whip pan</span></div>
+                      </div>
+                      <button class="btn btn-ghost btn-icon redo" title="Redo beat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CAST -->
+                <div class="nodesec">
+                  <div class="nodesec-head"><div class="lbl"><span class="over">Cast &amp; Products</span><span class="cnt">8</span></div><button class="forkbtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-12 1-12 6.5"/></svg>Fork from here</button></div>
+                  <div class="cast">
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#f3d9a0,#d98a5a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="nm">Sarla <span class="mini">↻</span></div></div>
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#bcd0f0,#6d8fc9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="nm">Ramesh <span class="mini">↻</span></div></div>
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#a8e0c0,#3a9a6a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="nm">Kamla <span class="mini">↻</span></div></div>
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#e0b8d8,#a85a9a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="nm">Pooja <span class="mini">↻</span></div></div>
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#d8d0c0,#9a8a6a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="nm">Brij <span class="mini">↻</span></div></div>
+                    <div class="castcard"><div class="castimg" style="background:linear-gradient(150deg,#c0c8d0,#5a6a7a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="6" width="14" height="12" rx="2"/></svg></div><div class="nm">Meesho box <span class="mini">↻</span></div></div>
+                  </div>
+                </div>
+
+                <!-- STORYBOARD -->
+                <div class="nodesec">
+                  <div class="nodesec-head"><div class="lbl"><span class="over">Storyboard</span><span class="cnt">6 frames</span></div><button class="forkbtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-12 1-12 6.5"/></svg>Fork from here</button></div>
+                  <div class="frames">
+                    <div class="frame">
+                      <div class="frame-img"><div class="ph" style="background:linear-gradient(160deg,#f0a868,#d4663a 50%,#8a3a6a)"></div><span class="badge-mono topbadge">#1 · WS</span></div>
+                      <div class="frame-cap"><p>Sarla beams with the Meesho box, inviting the mohalla to guess.</p>
+                        <div class="frame-ctrls"><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Redo</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock</button></div>
+                      </div>
+                    </div>
+                    <div class="frame">
+                      <div class="frame-img"><div class="ph" style="background:linear-gradient(160deg,#e9b8d0,#c44a7a 50%,#6a3a8c)"></div><span class="badge-mono topbadge">#2 · MS</span></div>
+                      <div class="frame-cap"><p>Aunty &amp; Pooja toss out wildly high guesses; price bubbles pop.</p>
+                        <div class="frame-ctrls"><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Redo</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock</button></div>
+                      </div>
+                    </div>
+                    <!-- generating frame -->
+                    <div class="frame gen">
+                      <div class="frame-img">
+                        <div class="gen-overlay"><div class="gen-spin"></div><div class="lbl">Drawing frame 3…</div></div>
+                        <span class="badge-mono topbadge">#3 · CU</span>
+                      </div>
+                      <div class="frame-cap"><p class="shimmer" style="height:11px;border-radius:4px;margin-bottom:6px"></p><p class="shimmer" style="height:11px;width:70%;border-radius:4px"></p>
+                        <div class="frame-ctrls" style="opacity:.4;pointer-events:none"><button>Redo</button><button>Edit</button><button>Lock</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="usage"><b style="color:var(--text-primary)">What changed vs. today:</b> the cramped left rail becomes a real chat pane; section overlines + counts replace the run-on stack; the selected concept gets a violet ring instead of a heavy outline; metadata moves to neutral chips so color means something; frames gain a frosted shot badge and a clean Redo/Edit/Lock row; and generation shows an elegant spinner + shimmer instead of a frozen card.</p>
+    </section>
+
+    <!-- ============ STATES ============ -->
+    <section id="states">
+      <div class="sec-eyebrow">In context</div>
+      <h2>States</h2>
+      <p class="lede">This product is mostly waiting on AI. Loading is not an edge case — it's the main event, so it gets first-class, reassuring treatment. Empty states teach; errors stay calm and always offer the one-click recovery.</p>
+      <div class="states" style="margin-top:20px">
+        <div class="statebox">
+          <div class="hd"><span class="badge badge-neutral">Empty</span> New project</div>
+          <div class="bd">
+            <div class="empty-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></div>
+            <h5>Describe your ad</h5>
+            <div class="sub">A sentence is enough — drop a product photo too if you have one. The Copilot drafts the rest.</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:4px">Start a draft</button>
+          </div>
+        </div>
+        <div class="statebox">
+          <div class="hd"><span class="badge badge-accent">Generating</span> Building storyboard</div>
+          <div class="bd">
+            <div class="gen-spin"></div>
+            <h5>Drawing your board</h5>
+            <div class="progressline">
+              <div class="bar"><i></i></div>
+              <div class="stat"><span>Frame 3 of 6</span><span>~20s left</span></div>
+            </div>
+            <div class="sub" style="margin-top:2px">Keeping cast &amp; style consistent across every frame.</div>
+          </div>
+        </div>
+        <div class="statebox">
+          <div class="hd"><span class="badge badge-danger">Error</span> Generation failed</div>
+          <div class="bd" style="align-items:stretch;justify-content:flex-start">
+            <div class="errbox">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+              <div>
+                <b>Couldn't draw frame 3</b>
+                <p>The image service timed out. Your other frames are safe.</p>
+                <div class="btnrow"><button class="btn btn-secondary btn-sm">Retry frame</button><button class="btn btn-ghost btn-sm">Edit the beat</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="statebox">
+          <div class="hd"><span class="badge badge-neutral">Empty</span> Home — no projects</div>
+          <div class="bd">
+            <div class="empty-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h5>No ads yet</h5>
+            <div class="sub">Your storyboards will live here. Create your first one to get started.</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New ad</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HIERARCHY ============ -->
+    <section id="hierarchy">
+      <div class="sec-eyebrow">In context</div>
+      <h2>Information hierarchy for non-experts</h2>
+      <p class="lede">The whole layout answers three questions in a fixed spatial order so a businessperson never feels lost.</p>
+      <div class="tablewrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>Question</th><th>Where it's answered</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td><b>What do I do?</b></td><td>Left chat pane + one primary button</td><td>The Copilot narrates and asks ≤2 questions; exactly one violet button per view tells the eye where to go.</td></tr>
+            <tr><td><b>What's happening?</b></td><td>Section overlines + live generation states</td><td>Brief→Concepts→Script→Cast→Storyboard reads top-to-bottom like a story; spinners + progress show real-time work.</td></tr>
+            <tr><td><b>What can I change?</b></td><td>Hover-revealed verb set + chat</td><td>Every node hides Redo·Edit·Lock until hover; Fork sits on section headers; plain-language edits work from chat anytime.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>The one rule that ties it together:</b> color = importance. If a businessperson scans the screen and the only violet things are the Copilot, the next action, and what's selected — the design is working. Everything else earns its place in neutral.</div>
+
+      <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border-default);font-size:12.5px;color:var(--text-tertiary)">
+        Tokens ship as a Tailwind v4 <span class="kbd">globals.css</span> (provided alongside this page). Drop it in, then use <span class="kbd">bg-accent-600</span>, <span class="kbd">text-secondary</span>, <span class="kbd">shadow-md</span>, <span class="kbd">rounded-lg</span> etc. directly.
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// section nav highlight + seg toggle (showcase only)
+const links=[...document.querySelectorAll('.navlink')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id))}})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+</script>
+</body>
+</html>

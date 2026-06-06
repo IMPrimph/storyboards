@@ -1,0 +1,165 @@
+/* =====================================================================
+   Ad Storyboard Copilot — Design System (Tailwind v4)
+   A calm, confident system for ad pre-production.
+   Accent (violet) is reserved for: AI presence, ONE primary action per
+   view, selected node ring, live generation. Everything else is neutral.
+   ===================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---------- FONTS (wired via next/font in layout.tsx) ---------- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* ---------- SURFACES (warm, faint violet tint) ---------- */
+  --color-app: #f6f6f8; /* app canvas */
+  --color-surface: #ffffff; /* cards, panels, top bar */
+  --color-inset: #fbfbfc; /* wells, table headers */
+  --color-subtle: #f0f0f3; /* hovers, segmented bg */
+  --color-muted: #e8e8ed; /* skeletons, tracks */
+
+  /* ---------- LINES ---------- */
+  --color-line-subtle: #efeef2;
+  --color-line: #e4e3e9;
+  --color-line-strong: #d3d1da; /* inputs, secondary buttons */
+
+  /* ---------- INK (text) ---------- */
+  --color-ink: #1c1b22;
+  --color-ink-soft: #56535f;
+  --color-ink-mute: #8a8794;
+  --color-ink-faint: #b6b3bf;
+  --color-on-accent: #ffffff;
+
+  /* ---------- ACCENT (violet) ---------- */
+  --color-accent-50: #f5f3fe;
+  --color-accent-100: #ebe6fd;
+  --color-accent-200: #d8cffb;
+  --color-accent-300: #bcaaf7;
+  --color-accent-400: #9b7ff0; /* focus ring base */
+  --color-accent-500: #8160e6;
+  --color-accent-600: #6d49d8; /* PRIMARY */
+  --color-accent-700: #5b3bbd; /* hover / pressed */
+  --color-accent-800: #4b3199;
+  --color-accent-900: #3e2b7a;
+
+  /* brand-* kept as aliases of accent-* (legacy class names) */
+  --color-brand-50: #f5f3fe;
+  --color-brand-100: #ebe6fd;
+  --color-brand-200: #d8cffb;
+  --color-brand-300: #bcaaf7;
+  --color-brand-400: #9b7ff0;
+  --color-brand-500: #8160e6;
+  --color-brand-600: #6d49d8;
+  --color-brand-700: #5b3bbd;
+
+  /* ---------- SEMANTIC ---------- */
+  --color-success-50: #ecfdf3;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-border: #bbf7d0;
+  --color-warning-50: #fffbeb;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-border: #fde68a;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-border: #fecaca;
+  --color-info-50: #eff6ff;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-border: #bfdbfe;
+
+  /* ---------- RADII ---------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  /* ---------- ELEVATION (ink-tinted, never pure black) ---------- */
+  --shadow-xs: 0 1px 2px rgba(24, 22, 34, 0.05);
+  --shadow-sm: 0 1px 2px rgba(24, 22, 34, 0.04), 0 2px 5px rgba(24, 22, 34, 0.05);
+  --shadow-md: 0 2px 4px rgba(24, 22, 34, 0.04), 0 8px 20px rgba(24, 22, 34, 0.08);
+  --shadow-lg: 0 12px 36px rgba(24, 22, 34, 0.14);
+
+  /* ---------- TYPE SCALE ---------- */
+  --text-overline: 11px;
+  --text-overline--line-height: 1.3;
+  --text-overline--letter-spacing: 0.08em;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-body: 14px;
+  --text-body--line-height: 1.55;
+  --text-cardtitle: 15px;
+  --text-cardtitle--line-height: 1.4;
+  --text-cardtitle--letter-spacing: -0.008em;
+  --text-h2: 18px;
+  --text-h2--line-height: 1.3;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h1: 24px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-display: 34px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.025em;
+}
+
+/* ---------- Composite tokens ---------- */
+:root {
+  --ring-accent: 0 0 0 1px var(--color-accent-600), 0 6px 20px rgba(109, 73, 216, 0.2);
+  --ring-focus: 0 0 0 3px rgba(109, 73, 216, 0.28);
+}
+
+@layer base {
+  body {
+    background: var(--color-app);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--ring-focus);
+  }
+}
+
+@layer utilities {
+  .ring-selected {
+    box-shadow: var(--ring-accent);
+    border-color: transparent;
+  }
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-subtle);
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.65),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: sb-shimmer 1.4s infinite;
+  }
+  @keyframes sb-shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+::selection {
+  background: var(--color-accent-100);
+}

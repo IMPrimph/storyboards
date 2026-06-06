@@ -1,0 +1,146 @@
+/* =====================================================================
+   Ad Storyboard Copilot — Design System tokens (Tailwind v4)
+   Drop into app/globals.css. Then use bg-accent-600, text-secondary,
+   shadow-md, rounded-lg, etc. directly in your components.
+   Fonts: Geist (sans) + Geist Mono. Wire via next/font/google.
+   ===================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---------- FONTS ---------- */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* ---------- NEUTRALS (warm, faint violet tint) ----------
+     Surfaces + ink. ~90% of the UI lives here.                */
+  --color-bg-app:       #f6f6f8;  /* app canvas                */
+  --color-bg-surface:   #ffffff;  /* cards, panels, top bar    */
+  --color-bg-inset:     #fbfbfc;  /* table headers, code wells */
+  --color-bg-subtle:    #f0f0f3;  /* hovers, segmented bg      */
+  --color-bg-muted:     #e8e8ed;  /* skeletons, tracks         */
+
+  --color-border-subtle:  #efeef2;
+  --color-border-default: #e4e3e9;
+  --color-border-strong:  #d3d1da; /* input + secondary btn    */
+
+  --color-text-primary:   #1c1b22;
+  --color-text-secondary: #56535f;
+  --color-text-tertiary:  #8a8794;
+  --color-text-disabled:  #b6b3bf;
+  --color-text-on-accent: #ffffff;
+
+  /* ---------- ACCENT (violet) ----------
+     Reserved for: AI presence, ONE primary action per view,
+     selected node ring, live generation. Nothing else.        */
+  --color-accent-50:  #f5f3fe;
+  --color-accent-100: #ebe6fd;
+  --color-accent-200: #d8cffb;  /* accent borders            */
+  --color-accent-300: #bcaaf7;
+  --color-accent-400: #9b7ff0;  /* focus ring base           */
+  --color-accent-500: #8160e6;
+  --color-accent-600: #6d49d8;  /* PRIMARY                   */
+  --color-accent-700: #5b3bbd;  /* hover / pressed           */
+  --color-accent-800: #4b3199;
+  --color-accent-900: #3e2b7a;
+
+  /* ---------- SEMANTIC ---------- */
+  --color-success-50:  #ecfdf3;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-border: #bbf7d0;
+
+  --color-warning-50:  #fffbeb;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-border: #fde68a;
+
+  --color-danger-50:  #fef2f2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-border: #fecaca;
+
+  --color-info-50:  #eff6ff;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-border: #bfdbfe;
+
+  /* ---------- RADII ---------- */
+  --radius-sm:  6px;   /* badges, mono tags            */
+  --radius-md:  8px;   /* buttons, inputs              */
+  --radius-lg:  12px;  /* cards, nodes, frames         */
+  --radius-xl:  16px;  /* panels, composer             */
+  --radius-2xl: 20px;  /* modals, app shell            */
+
+  /* ---------- ELEVATION (ink-tinted, never pure black) ---------- */
+  --shadow-xs: 0 1px 2px rgba(24,22,34,.05);
+  --shadow-sm: 0 1px 2px rgba(24,22,34,.04), 0 2px 5px rgba(24,22,34,.05);
+  --shadow-md: 0 2px 4px rgba(24,22,34,.04), 0 8px 20px rgba(24,22,34,.08);
+  --shadow-lg: 0 12px 36px rgba(24,22,34,.14);
+
+  /* ---------- TYPE SCALE (use as text-* sizes) ---------- */
+  --text-overline: 11px;  --text-overline--line-height: 1.3;  --text-overline--letter-spacing: 0.08em;
+  --text-caption:  12px;  --text-caption--line-height: 1.4;
+  --text-label:    13px;  --text-label--line-height: 1.4;
+  --text-body:     14px;  --text-body--line-height: 1.55;
+  --text-cardtitle:15px;  --text-cardtitle--line-height: 1.4;  --text-cardtitle--letter-spacing: -0.008em;
+  --text-h2:       18px;  --text-h2--line-height: 1.3;         --text-h2--letter-spacing: -0.012em;
+  --text-h1:       24px;  --text-h1--line-height: 1.2;         --text-h1--letter-spacing: -0.02em;
+  --text-display:  34px;  --text-display--line-height: 1.1;    --text-display--letter-spacing: -0.025em;
+}
+
+/* ---------- Composite tokens not expressible in @theme ---------- */
+:root {
+  /* selected-node / AI ring: pair a 1px accent stroke with a soft glow */
+  --ring-accent: 0 0 0 1px var(--color-accent-600), 0 6px 20px rgba(109,73,216,.20);
+  /* focus ring for inputs/buttons */
+  --ring-focus: 0 0 0 3px rgba(109,73,216,.28);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  body {
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* keyboard focus only */
+  :focus-visible { outline: none; box-shadow: var(--ring-focus); }
+}
+
+/* ---------- A few opinionated utilities the system relies on ----------
+   (optional helpers; everything else is plain Tailwind classes)        */
+@layer utilities {
+  .ring-selected { box-shadow: var(--ring-accent); border-color: transparent; }
+  .shimmer { position: relative; overflow: hidden; background: var(--color-bg-subtle); }
+  .shimmer::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+    transform: translateX(-100%); animation: sb-shimmer 1.4s infinite;
+  }
+  @keyframes sb-shimmer { to { transform: translateX(100%); } }
+}
+
+/* =====================================================================
+   USAGE CHEAT SHEET
+   ---------------------------------------------------------------------
+   Primary button   bg-accent-600 hover:bg-accent-700 text-on-accent
+                    rounded-md shadow-xs px-3.5 py-2 text-label font-medium
+   Secondary button bg-bg-surface border border-border-strong rounded-md
+                    hover:bg-bg-subtle text-primary
+   Ghost button     text-secondary hover:bg-bg-subtle hover:text-primary
+   Card             bg-bg-surface border border-border-default rounded-lg
+                    shadow-xs hover:shadow-sm
+   Selected node    class="ring-selected"   (or shadow-[var(--ring-accent)])
+   Neutral chip     border border-border-default rounded-full px-2.5 py-1
+                    text-caption text-secondary
+   Accent badge     bg-accent-50 text-accent-700 border border-accent-200
+   Mono shot badge  font-mono text-[10.5px] bg-[rgba(28,27,34,.72)] text-white
+                    rounded-sm px-1.5 py-0.5 backdrop-blur
+   Section overline text-overline font-semibold uppercase text-tertiary
+   Input focus      focus:border-accent-400 focus:shadow-[var(--ring-focus)]
+   ===================================================================== */
