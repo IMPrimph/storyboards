@@ -2,7 +2,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { newId } from "@/lib/util/id";
 import { resolveImageBytes } from "./images";
-import type { GenerateImageInput, GeneratedImage } from "./types";
+import type {
+  GenerateImageInput,
+  GeneratedImage,
+  GenerateTextInput,
+} from "./types";
 
 const GEN_DIR = join(process.cwd(), "public", "generated");
 
@@ -14,6 +18,64 @@ interface GeminiResponse {
   candidates?: { content?: { parts?: GeminiPart[] }; finishReason?: string }[];
   promptFeedback?: { blockReason?: string };
   error?: { message?: string };
+}
+
+const TEXT_MODEL = () => process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash";
+
+/**
+ * Text + structured JSON via Gemini `generateContent`.
+ * Mirrors the OpenAI adapter's contract so the pipeline is provider-agnostic:
+ * `system` → systemInstruction, `images` → inlineData parts, `json` → JSON mime type.
+ */
+export async function geminiGenerateText(
+  input: GenerateTextInput,
+): Promise<string> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("GEMINI_API_KEY is not set");
+  const model = TEXT_MODEL();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+  const parts: unknown[] = [{ text: input.prompt }];
+  for (const imageUrl of input.images ?? []) {
+    const { mimeType, base64 } = await resolveImageBytes(imageUrl);
+    if (mimeType.includes("svg")) continue; // Gemini can't ingest SVG
+    parts.push({ inline_data: { mime_type: mimeType, data: base64 } });
+  }
+
+  const body: Record<string, unknown> = {
+    contents: [{ role: "user", parts }],
+  };
+  if (input.system) {
+    body.systemInstruction = { parts: [{ text: input.system }] };
+  }
+  if (input.json) {
+    body.generationConfig = { responseMimeType: "application/json" };
+  }
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(90_000),
+  });
+  const data = (await res.json()) as GeminiResponse;
+  if (!res.ok || data.error) {
+    throw new Error(
+      `Gemini ${res.status}: ${data.error?.message ?? "unknown error"}`,
+    );
+  }
+  const text = (data.candidates?.[0]?.content?.parts ?? [])
+    .map((part) => part.text ?? "")
+    .join("")
+    .trim();
+  if (!text) {
+    const finish = data.candidates?.[0]?.finishReason;
+    const block = data.promptFeedback?.blockReason;
+    throw new Error(
+      `Gemini returned no text (finishReason=${finish ?? "?"}${block ? `, blocked=${block}` : ""})`,
+    );
+  }
+  return text;
 }
 
 /** Generates an image with Gemini ("Nano Banana"), threading reference images for consistency. */
